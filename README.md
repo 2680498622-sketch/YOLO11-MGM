@@ -1,4 +1,4 @@
-﻿# YOLO11-MGM
+# YOLO11-MGM
 
 ### Image-based safety-attire detection network for railway maintenance depots
 
@@ -23,7 +23,7 @@ Tu Hongbin, Zhai Ruiyuan, Huang Zanyu, Liang Guiqing, Tao Ruihang
 
 ## Installation
 
-论文实验环境为 NVIDIA GeForce RTX 3090、Python 3.11.10、PyTorch 2.4.0 和 Ultralytics 8.3.85。训练批大小按作者最新确认设为 **12**。
+论文实验环境为 NVIDIA GeForce RTX 3090、Python 3.11.10、PyTorch 2.4.0 和 Ultralytics 8.3.85。训练批大小与论文一致，设为 **16**。
 
 本仓库包含修改后的 Ultralytics 源码。请在项目根目录安装依赖并执行脚本，PyTorch 与 torchvision 应按设备的 CUDA 环境安装。
 
@@ -66,11 +66,11 @@ dataset/
 python train.py
 ```
 
-默认训练配置采用 640 × 640 输入、150 轮、**batch=12**、AdamW、初始学习率 0.001、随机种子 0 和 8 个数据加载进程。不加载预训练权重，关闭 AMP，最后 10 轮关闭 Mosaic，以验证集 mAP50-95 选择最优权重。
+默认训练配置采用 640 × 640 输入、150 轮、**batch=16**、AdamW、初始学习率 0.001、随机种子 0 和 8 个数据加载进程。不加载预训练权重，关闭 AMP，最后 10 轮关闭 Mosaic，以验证集 mAP50-95 选择最优权重。
 
 ```bash
-python train.py --data data-visdrone.yaml --batch 12
-python train.py --data data-voc2012.yaml --batch 12
+python train.py --data data-visdrone.yaml --batch 16
+python train.py --data data-voc2012.yaml --batch 16
 ```
 
 训练时检测类别数根据数据配置调整。输出保存在 `runs/train`，重复训练时目录自动编号。

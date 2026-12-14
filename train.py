@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 from pathlib import Path
 
 import torch
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='训练 YOLO11-MGM')
     parser.add_argument('--data', type=Path, default=ROOT / 'data.yaml')
-    parser.add_argument('--batch', type=int, default=12)
+    parser.add_argument('--batch', type=int, default=16)
     args = parser.parse_args()
     torch.set_float32_matmul_precision('high')
     model = YOLO(str(ROOT / 'yolo11-MGM.yaml'))
