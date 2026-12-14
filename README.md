@@ -123,7 +123,7 @@ python predict.py path/to/video.mp4 --weights path/to/best.pt
 
 ## Acknowledgments
 
-本项目基于 [Ultralytics](https://github.com/ultralytics/ultralytics) 开发。仓库展示结构参考 [DRSformer](https://github.com/cschenxiang/DRSformer)。感谢上述开源项目。
+本项目基于 [Ultralytics](https://github.com/ultralytics/ultralytics) 开发，感谢该开源项目。
 
 ## License
 
