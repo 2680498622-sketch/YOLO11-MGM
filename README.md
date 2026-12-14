@@ -96,7 +96,7 @@ python predict.py path/to/video.mp4 --weights path/to/best.pt
 
 ## Performance
 
-以下数值来自作者提供的论文，未在本次仓库整理中重新训练验证。
+以下为论文报告的实验结果。
 
 | Dataset | Model | mAP50 (%) | mAP50-95 (%) |
 | --- | --- | --- | --- |
@@ -114,8 +114,6 @@ python predict.py path/to/video.mp4 --weights path/to/best.pt
 ![Detection comparison](figs/visual-results.png)
 
 ![Feature-response heatmaps](figs/heatmaps.png)
-
-图片取自作者提供的论文，包含检测结果与特征响应对比。
 
 ## Model Weights
 
