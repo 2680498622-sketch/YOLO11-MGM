@@ -6,6 +6,8 @@ __pycache__/
 venv/
 runs/
 *.pt
+!/weights/
+!/weights/*.pt
 *.pth
 *.onnx
 *.engine
