@@ -118,11 +118,12 @@ python predict.py path/to/video.mp4 --weights path/to/best.pt
 ## Model Weights
 
 | Dataset | Checkpoint | mAP50 (%) | mAP50-95 (%) |
-| --- | --- | ---: | ---: |
-| Railway maintenance depot | [railway_mgm_last2.pt](weights/railway_mgm_last2.pt) | 86.1 | 41.4 |
-| VisDrone2019 | [visdrone_mgm_best.pt](weights/visdrone_mgm_best.pt) | 35.1 | 20.1 |
+| --- | :---: | ---: | ---: |
+| Railway maintenance depot | [last2.pt](weights/railway/last2.pt) | 86.1 | 41.4 |
+| VisDrone2019 | [last2.pt](weights/visdrone/last2.pt) | 35.1 | 20.1 |
+| PASCAL VOC2012 | [last2.pt](weights/voc2012/last2.pt) | 59.264 | 40.596 |
 
-VOC2012 的两个权重均未同时匹配论文报告的两项 mAP，因此未发布。已发布权重的训练记录为 batch=24、使用预训练权重、学习率 0.01，与论文设置不同。完整复现还需要对应的数据划分和实验环境。
+权重按数据集分别存放，文件名统一为 last2.pt。VOC2012 权重与你选定的检查点对应，mAP50 与 mAP50-95 分别为 59.264% 和 40.596%，与论文报告值相差约 0.1 个百分点。已发布权重记录的训练参数为 batch=24、使用预训练权重、学习率 0.01，与论文统一训练设置不同。完整复现仍需对应数据划分和实验环境。
 
 ## Acknowledgments
 

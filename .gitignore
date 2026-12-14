@@ -7,7 +7,7 @@ venv/
 runs/
 *.pt
 !/weights/
-!/weights/*.pt
+!/weights/**/*.pt
 *.pth
 *.onnx
 *.engine
