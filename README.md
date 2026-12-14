@@ -23,7 +23,7 @@ Tu Hongbin, Zhai Ruiyuan, Huang Zanyu, Liang Guiqing, Tao Ruihang
 
 ## Installation
 
-论文实验环境为 NVIDIA GeForce RTX 3090、Python 3.11.10、PyTorch 2.4.0 和 Ultralytics 8.3.85。训练批大小与论文一致，设为 **16**。
+实验环境为 NVIDIA GeForce RTX 3090、Python 3.11.10、PyTorch 2.4.0 和 Ultralytics 8.3.85。训练批大小设为 **16**。
 
 本仓库包含修改后的 Ultralytics 源码。请在项目根目录安装依赖并执行脚本，PyTorch 与 torchvision 应按设备的 CUDA 环境安装。
 
@@ -34,7 +34,7 @@ python -m pip install -r requirements.txt
 ## Datasets
 
 | Dataset | Classes | Training images | Evaluation images | Configuration | Availability |
-| --- | --- | --- | --- | --- | --- |
+| :---: | :---: | :---: | :---: | :---: | :---: |
 | Railway maintenance depot | 7 | 4,800 | 400 test | data.yaml | Private |
 | VisDrone2019 | 10 | 6,471 | 548 validation | data-visdrone.yaml | [Dataset](https://github.com/VisDrone/VisDrone-Dataset) |
 | PASCAL VOC2012 | 20 | 5,717 | 5,823 validation | data-voc2012.yaml | [Dataset](http://host.robots.ox.ac.uk/pascal/VOC/voc2012/) |
@@ -77,7 +77,7 @@ python train.py --data data-voc2012.yaml --batch 16
 
 ## Testing
 
-铁路场景使用独立测试集。VisDrone2019 和 VOC2012 按论文协议在各自验证划分上选权重并报告结果。
+铁路场景使用独立测试集进行评估。VisDrone2019 和 VOC2012 使用各自的验证集评估并报告结果。
 
 ```bash
 python evaluate.py --split test --weights runs/train/weights/best.pt
@@ -96,7 +96,7 @@ python predict.py path/to/video.mp4 --weights path/to/best.pt
 
 ## Performance
 
-以下为论文报告的实验结果。
+各数据集的基线与 YOLO11-MGM 检测结果如下。
 
 | Dataset | Model | mAP50 (%) | mAP50-95 (%) |
 | :---: | :---: | :---: | :---: |
@@ -107,7 +107,7 @@ python predict.py path/to/video.mp4 --weights path/to/best.pt
 | PASCAL VOC2012 | YOLO11n | 57.2 | 38.6 |
 | PASCAL VOC2012 | **YOLO11-MGM** | **59.2** | **40.5** |
 
-论文报告 YOLO11-MGM 的参数量为 3.47 M、计算量为 9.7 GFLOPs。各模型使用不加载预训练权重的统一训练协议。
+YOLO11-MGM 的参数量为 3.47 M、计算量为 9.7 GFLOPs。各模型均在统一训练协议下评估，不加载预训练权重。
 
 ## Visual Results
 
@@ -123,7 +123,7 @@ python predict.py path/to/video.mp4 --weights path/to/best.pt
 | VisDrone2019 | [last2.pt](weights/visdrone/last2.pt) | 35.1 | 20.1 |
 | PASCAL VOC2012 | [last2.pt](weights/voc2012/last2.pt) | 59.3 | 40.6 |
 
-权重按数据集分别存放，文件名统一为 last2.pt。VOC2012 权重与你选定的检查点对应，mAP50 与 mAP50-95 分别为 59.264% 和 40.596%，与论文报告值相差约 0.1 个百分点。已发布权重记录的训练参数为 batch=24、使用预训练权重、学习率 0.01，与论文统一训练设置不同。完整复现仍需对应数据划分和实验环境。
+权重按数据集分别存放，文件名统一为 last2.pt。VOC2012 权重对应选定的检查点，mAP50 与 mAP50-95 分别为 59.264% 和 40.596%，与性能表中 VOC2012 结果相差约 0.1 个百分点。该权重记录的训练参数为 batch=24、使用预训练权重、学习率 0.01，与当前代码的默认训练设置不同。
 
 ## Acknowledgments
 
