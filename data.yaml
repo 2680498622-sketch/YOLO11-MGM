@@ -2,12 +2,11 @@ train: dataset/train/images
 val: dataset/val/images
 test: dataset/test/images
 
-nc: 7
+nc: 6
 names:
   0: yellow_hat
   1: blue_hat
   2: white_hat
-  3: red_hat
-  4: red_shirt
-  5: work_shirt
-  6: head
+  3: red_shirt
+  4: work_shirt
+  5: head

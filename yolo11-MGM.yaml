@@ -1,4 +1,4 @@
-nc: 7
+nc: 6
 scales:
   n: [0.50, 0.25, 1024]
 backbone:
