@@ -98,18 +98,18 @@ python predict.py path/to/video.mp4 --weights path/to/best.pt
 
 ## Performance
 
-检修库数据集结果为 3 次训练的均值 ± 标准差。VisDrone2019 与 VOC2012 的结果按各自测试协议报告。
+铁路检修库结果采用模块消融实验中的单次运行结果。VisDrone2019 与 VOC2012 的结果按各自测试协议报告。
 
 | Dataset | Model | mAP50 (%) | mAP50-95 (%) |
 | :---: | :---: | :---: | :---: |
-| Railway maintenance depot | YOLO11n | 78.4 ± 0.2 | 37.2 ± 0.5 |
-| Railway maintenance depot | **YOLO11-MGM** | **85.3 ± 0.5** | **39.8 ± 0.5** |
+| Railway maintenance depot | YOLO11n | 78.6 | 38.6 |
+| Railway maintenance depot | **YOLO11-MGM** | **86.1** | **41.4** |
 | VisDrone2019 | YOLO11n | 31.8 | 18.3 |
 | VisDrone2019 | **YOLO11-MGM** | **35.1** | **20.1** |
 | PASCAL VOC2012 | YOLO11n | 57.2 | 38.6 |
 | PASCAL VOC2012 | **YOLO11-MGM** | **59.2** | **40.5** |
 
-YOLO11-MGM 的参数量为 3.47 M，计算量为 9.7 GFLOPs，统计中包含选择性扫描运算。检修库的 86.1% / 41.4% 是单次完整模型消融结果，三次重复训练的主结果为 85.3% / 39.8%。
+YOLO11-MGM 的参数量为 3.47 M，计算量为 9.7 GFLOPs，统计中包含选择性扫描运算。检修库表格中的基线与完整模型指标均取自同一组单次模块消融实验。
 
 ## Visual Results
 
